@@ -301,5 +301,302 @@
     "schema": {
       "version": "1.0.0"
     }
-  }
+  },
+  "registers": [
+    {
+      "name": "ALERT_TEST",
+      "offset": "0x0",
+      "access": "MIXED",
+      "description": "Alert Test Register",
+      "width": 32,
+      "reset": "0x80000000",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "fatal_fault",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "name": "regwen",
+          "lsb": 31,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Write 0 to disable alert testing until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "WKUP_CTRL",
+      "offset": "0x4",
+      "access": "RW",
+      "description": "Wakeup Timer Control register. Each write to the register resets the internal prescaler count.",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "enable",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When set to 1, the wakeup timer will count"
+        },
+        {
+          "name": "prescaler",
+          "lsb": 1,
+          "width": 12,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "Pre-scaler value for wakeup timer count"
+        }
+      ]
+    },
+    {
+      "name": "WKUP_THOLD_HI",
+      "offset": "0x8",
+      "access": "RW",
+      "description": "Wakeup Timer Threshold Register (bits 63 - 32)",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "threshold_hi",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The count at which a wakeup interrupt should be generated, top 32 bits."
+        }
+      ]
+    },
+    {
+      "name": "WKUP_THOLD_LO",
+      "offset": "0xc",
+      "access": "RW",
+      "description": "Wakeup Timer Threshold Register (bits 31 - 0)",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "threshold_lo",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The count at which a wakeup interrupt should be generated, bottom 32 bits."
+        }
+      ]
+    },
+    {
+      "name": "WKUP_COUNT_HI",
+      "offset": "0x10",
+      "access": "RW",
+      "description": "Wakeup Timer Count Register (bits 63 - 32)",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "count_hi",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The current wakeup counter value, top 32 bits."
+        }
+      ]
+    },
+    {
+      "name": "WKUP_COUNT_LO",
+      "offset": "0x14",
+      "access": "RW",
+      "description": "Wakeup Timer Count Register (bits 31 - 0)",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "count_lo",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The current wakeup counter value, bottom 32 bits."
+        }
+      ]
+    },
+    {
+      "name": "WDOG_REGWEN",
+      "offset": "0x18",
+      "access": "RW0C",
+      "description": "Watchdog Timer Write Enable Register",
+      "width": 32,
+      "reset": "0x1",
+      "fields": [
+        {
+          "name": "regwen",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x1",
+          "description": "Once cleared, the watchdog configuration will be locked until the next reset."
+        }
+      ]
+    },
+    {
+      "name": "WDOG_CTRL",
+      "offset": "0x1c",
+      "access": "RW",
+      "description": "Watchdog Timer Control register",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "WDOG_REGWEN",
+      "fields": [
+        {
+          "name": "enable",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When set to 1, the watchdog timer will count."
+        },
+        {
+          "name": "pause_in_sleep",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "When set to 1, the watchdog timer will not count during sleep."
+        }
+      ]
+    },
+    {
+      "name": "WDOG_BARK_THOLD",
+      "offset": "0x20",
+      "access": "RW",
+      "description": "Watchdog Timer Bark Threshold Register",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "WDOG_REGWEN",
+      "fields": [
+        {
+          "name": "threshold",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The count at which a watchdog bark interrupt should be generated."
+        }
+      ]
+    },
+    {
+      "name": "WDOG_BITE_THOLD",
+      "offset": "0x24",
+      "access": "RW",
+      "description": "Watchdog Timer Bite Threshold Register",
+      "width": 32,
+      "reset": "0x0",
+      "regwen": "WDOG_REGWEN",
+      "fields": [
+        {
+          "name": "threshold",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The count at which a watchdog bite reset should be generated."
+        }
+      ]
+    },
+    {
+      "name": "WDOG_COUNT",
+      "offset": "0x28",
+      "access": "RW",
+      "description": "Watchdog Timer Count Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "count",
+          "lsb": 0,
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "The current watchdog counter value."
+        }
+      ]
+    },
+    {
+      "name": "INTR_STATE",
+      "offset": "0x2c",
+      "access": "RW1C",
+      "description": "Interrupt State Register",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "wkup_timer_expired",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if the wakeup timer has hit the specified threshold."
+        },
+        {
+          "name": "wdog_timer_bark",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW1C",
+          "reset": "0x0",
+          "description": "Raised if the watchdog timer has hit the bark threshold."
+        }
+      ]
+    },
+    {
+      "name": "INTR_TEST",
+      "offset": "0x30",
+      "access": "WO",
+      "description": "Interrupt Test Register",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "wkup_timer_expired",
+          "lsb": 0,
+          "width": 1,
+          "access": "WO",
+          "description": "Write 1 to force wkup_timer_expired interrupt."
+        },
+        {
+          "name": "wdog_timer_bark",
+          "lsb": 1,
+          "width": 1,
+          "access": "WO",
+          "description": "Write 1 to force wdog_timer_bark interrupt."
+        }
+      ]
+    },
+    {
+      "name": "WKUP_CAUSE",
+      "offset": "0x34",
+      "access": "RW0C",
+      "description": "Wakeup request status",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "cause",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW0C",
+          "reset": "0x0",
+          "description": "AON timer requested wakeup, write 0 to clear."
+        }
+      ]
+    }
+  ]
 }
