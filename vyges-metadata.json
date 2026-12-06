@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:01Z",
-  "updated": "2026-04-19T06:12:01Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -70,7 +70,7 @@
       "direction": "slave",
       "protocol": "TL-UL",
       "port": "tl_i",
-      "width": 32,
+      "width": 109,
       "description": "TileLink UL input interface for register access."
     },
     {
@@ -78,7 +78,7 @@
       "direction": "master",
       "protocol": "TL-UL",
       "port": "tl_o",
-      "width": 32,
+      "width": 66,
       "description": "TileLink UL output interface for register access."
     },
     {
@@ -86,7 +86,7 @@
       "direction": "input",
       "protocol": "custom",
       "port": "alert_rx_i",
-      "width": 1,
+      "width": 4,
       "description": "Differential alert receive input from the alert handler."
     },
     {
@@ -94,7 +94,7 @@
       "direction": "output",
       "protocol": "custom",
       "port": "alert_tx_o",
-      "width": 1,
+      "width": 2,
       "description": "Differential alert transmit output to the alert handler."
     },
     {
@@ -102,7 +102,7 @@
       "direction": "input",
       "protocol": "custom",
       "port": "racl_policies_i",
-      "width": 1,
+      "width": 4,
       "description": "Input for RACL policy vector."
     },
     {
@@ -110,7 +110,7 @@
       "direction": "output",
       "protocol": "custom",
       "port": "racl_error_o",
-      "width": 1,
+      "width": 37,
       "description": "Output for RACL error log."
     },
     {
@@ -118,32 +118,24 @@
       "direction": "input",
       "protocol": "custom",
       "port": "lc_escalate_en_i",
-      "width": 1,
+      "width": 4,
       "description": "Life-cycle escalation enable input used to trigger watchdog escalation."
     },
     {
       "type": "interrupt",
       "direction": "output",
-      "protocol": "custom",
+      "protocol": "level",
       "port": "intr_wkup_timer_expired_o",
       "width": 1,
-      "description": "Interrupt output asserted when the wakeup timer expires."
+      "description": "Raised if the wakeup timer has hit the specified threshold. (event interrupt)"
     },
     {
       "type": "interrupt",
       "direction": "output",
-      "protocol": "custom",
+      "protocol": "level",
       "port": "intr_wdog_timer_bark_o",
       "width": 1,
-      "description": "Interrupt output asserted when the watchdog timer barks."
-    },
-    {
-      "type": "interrupt",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "nmi_wdog_timer_bark_o",
-      "width": 1,
-      "description": "Non-maskable interrupt output asserted when the watchdog timer barks."
+      "description": "Raised if the watchdog timer has hit the bark threshold. (event interrupt)"
     },
     {
       "type": "custom",
@@ -168,6 +160,19 @@
       "port": "sleep_mode_i",
       "width": 1,
       "description": "Sleep mode indication input from the asynchronous domain."
+    },
+    {
+      "name": "nmi_wdog_timer_bark",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "nmi_wdog_timer_bark_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
     }
   ],
   "parameters": [
@@ -228,34 +233,28 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "bus",
-      "description": "TileLink UL protocol package for bus communication."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:edge_detector"
     },
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Assertion library for design verification."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:lc_sync"
     },
     {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive for register write enable checking."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "tlul_adapter_reg",
-      "type": "core",
-      "description": "TileLink adapter for register interface."
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "tlul_cmd_intg_chk",
-      "type": "core",
-      "description": "TileLink command integrity checker."
-    },
-    {
-      "name": "tlul_rsp_intg_gen",
-      "type": "core",
-      "description": "TileLink response integrity generator."
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -598,5 +597,24 @@
         }
       ]
     }
-  ]
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/aon_timer_reg_pkg.sv",
+        "rtl/aon_timer_reg_top.sv",
+        "rtl/aon_timer_core.sv",
+        "rtl/aon_timer.sv"
+      ],
+      "depends": [
+        "opentitan-prim",
+        "lowrisc:prim:edge_detector",
+        "lowrisc:prim:lc_sync",
+        "opentitan-tlul",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    }
+  },
+  "top_module": "aon_timer"
 }
